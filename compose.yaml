@@ -11,10 +11,14 @@ services:
       GROQ_MODEL: ${GROQ_MODEL:-qwen/qwen3.8-27b}
       OPENAI_API_KEY: ${OPENAI_API_KEY:-}
       OPENAI_MODEL: ${OPENAI_MODEL:-gpt-5-mini}
+      SESSION_SECRET: ${SESSION_SECRET:-}
+      TRUST_PROXY: ${TRUST_PROXY:-0}
       DATA_DIR: /app/data
       MODEL_CACHE_DIR: /home/node/.cache/clarifymed
       XRAY_MODEL_PATH: /app/ml/artifacts/grazpedwri-yolo/model.pt
       XRAY_EVALUATION_PATH: /app/ml/artifacts/grazpedwri-yolo/evaluation.json
+      RETINOPATHY_MODEL_PATH: /app/ml/artifacts/retinopathy-efficientnet/model.pt
+      RETINOPATHY_EVALUATION_PATH: /app/ml/artifacts/retinopathy-efficientnet/evaluation.json
     volumes:
       - history:/app/data
       - ./ml/artifacts:/app/ml/artifacts:ro
